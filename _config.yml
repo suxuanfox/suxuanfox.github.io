@@ -1,6 +1,8 @@
 title: Su Xuan
 description: 知其白守其黑为天下式
 theme: minima
+url: https://suxuanfox.github.io
+baseurl: ""
 
 markdown: kramdown
 
@@ -8,7 +10,7 @@ header_pages:
   - notes.md
   - others.md
   - tech.md
-  - ques.md
+  - exam.md
 
 kramdown:
   math_engine: mathjax

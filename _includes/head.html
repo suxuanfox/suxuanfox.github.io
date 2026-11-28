@@ -6,6 +6,9 @@
   {% seo %}
 
   <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+  {% if page.layout == 'book' or page.exam_styles %}
+  <link rel="stylesheet" href="{{ '/assets/css/exam.css' | relative_url }}">
+  {% endif %}
 
   
   <!-- MathJax -->

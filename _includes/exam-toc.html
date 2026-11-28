@@ -1,0 +1,20 @@
+<ul class="exam-toc">
+  {% for entry in include.entries %}
+  <li>
+    {% if entry.children.size > 0 %}
+    <details>
+      <summary>
+        <a class="exam-toc-link" href="{% unless include.reader %}{{ include.base | relative_url }}{% endunless %}#page={{ entry.page }}" data-pdf-page="{{ entry.page }}" title="PDF 第 {{ entry.page }} 页">
+          <span>{{ entry.title | escape }}</span><span class="exam-toc-page" aria-label="书内页码 {{ entry.label | escape }}">{{ entry.label | escape }}</span>
+        </a>
+      </summary>
+      {% include exam-toc.html entries=entry.children base=include.base reader=include.reader %}
+    </details>
+    {% else %}
+    <a class="exam-toc-link" href="{% unless include.reader %}{{ include.base | relative_url }}{% endunless %}#page={{ entry.page }}" data-pdf-page="{{ entry.page }}" title="PDF 第 {{ entry.page }} 页">
+      <span>{{ entry.title | escape }}</span><span class="exam-toc-page" aria-label="书内页码 {{ entry.label | escape }}">{{ entry.label | escape }}</span>
+    </a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,332 @@
+/* Exam pages keep the site's typography, white paper and blue links. */
+.exam-intro {
+  margin-bottom: 2rem;
+  color: #555;
+}
+
+.exam-books {
+  margin: 0;
+}
+
+.exam-book {
+  padding: 1.4rem 0;
+  border-top: 1px solid #e5e5e5;
+}
+
+.exam-book:last-child {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.exam-book-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.exam-book .exam-book-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.exam-book-meta {
+  margin: 0.35rem 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #666;
+}
+
+.exam-book-toc {
+  margin-top: 0.65rem;
+}
+
+.exam-book-toc > summary,
+.reader-toc > summary {
+  cursor: pointer;
+  color: #333;
+  user-select: none;
+}
+
+.exam-book-toc > summary {
+  padding: 0.4rem 0;
+}
+
+.exam-book-toc[open] > .exam-toc,
+.exam-book-toc[open] > nav {
+  max-height: 32rem;
+  overflow: auto;
+  padding: 0.65rem 0.35rem 0.65rem 0;
+  scrollbar-gutter: stable;
+}
+
+.exam-toc {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.exam-toc .exam-toc {
+  margin: 0.25rem 0 0.5rem 0.4rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid #e5e5e5;
+}
+
+.exam-toc li {
+  margin: 0.15rem 0;
+}
+
+.exam-toc summary {
+  padding: 0.25rem 0;
+  cursor: pointer;
+  color: #666;
+}
+
+.exam-toc-link {
+  overflow-wrap: anywhere;
+}
+
+.exam-toc li > .exam-toc-link {
+  display: block;
+  padding: 0.25rem 0;
+}
+
+.exam-toc-page {
+  margin-left: 0.65rem;
+  color: #666;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.exam-toc-link[aria-current="location"] {
+  color: #222;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.exam-book a:focus-visible,
+.exam-book summary:focus-visible,
+.book-reader a:focus-visible,
+.book-reader summary:focus-visible {
+  outline: 2px solid #3b5cff;
+  outline-offset: 3px;
+}
+
+/* A separate, full-height layout gives the original PDF room to breathe. */
+body.book-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.book-page .site-header {
+  flex: 0 0 auto;
+}
+
+.book-main {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem) 0.7rem;
+}
+
+.book-reader {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.book-heading {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-bottom: 1rem;
+}
+
+.book-heading-text {
+  min-width: 0;
+}
+
+.book-back {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.book-heading h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  line-height: 1.4;
+}
+
+.book-subtitle,
+.book-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #666;
+}
+
+.book-actions {
+  flex: 0 1 24rem;
+  text-align: right;
+}
+
+.book-original {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.95rem;
+}
+
+.book-workspace {
+  display: grid;
+  grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  gap: 1rem;
+}
+
+.book-workspace.toc-collapsed {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.reader-toc {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: clip;
+  border: 1px solid #e5e5e5;
+  box-sizing: border-box;
+}
+
+.reader-toc > summary {
+  padding: 0.7rem 0.85rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.reader-toc[open] > summary {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.reader-toc-content {
+  position: absolute;
+  inset: 3.05rem 0 0;
+  height: auto;
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 0.6rem 0.85rem 1rem;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  font-family: inherit;
+}
+
+.book-pdf-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  background: #f3f3f3;
+}
+
+.book-pdf {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.book-pdf[hidden] {
+  display: none;
+}
+
+.book-help {
+  flex: 0 0 auto;
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #666;
+}
+
+.exam-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  body.book-page {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+
+  .book-main {
+    display: block;
+    padding: 1rem 1rem 1.5rem;
+  }
+
+  .book-heading {
+    display: block;
+  }
+
+  .book-actions {
+    margin-top: 0.5rem;
+    text-align: left;
+  }
+
+  .book-workspace,
+  .book-workspace.toc-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .reader-toc {
+    height: auto;
+  }
+
+  .reader-toc-content {
+    position: static;
+    inset: auto;
+    height: auto;
+    max-height: 40vh;
+    max-height: 40dvh;
+  }
+
+  .book-pdf-panel {
+    height: 70vh;
+    height: 70dvh;
+    min-height: 25rem;
+  }
+}
+
+@media print {
+  .book-page .site-header,
+  .book-heading,
+  .reader-toc,
+  .book-help {
+    display: none;
+  }
+}

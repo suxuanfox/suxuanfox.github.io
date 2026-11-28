@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'zh-CN' }}">
+  {% include head.html %}
+  <body class="book-page">
+    {% include header.html %}
+    {% assign book = site.data.exam_books | where: 'id', page.book_id | first %}
+    {% assign book_pdf = '/files/exam/' | append: book.file | relative_url %}
+    <main class="book-main" aria-label="{{ book.title | escape }}阅读页">
+      <article class="book-reader" data-book-reader data-page-count="{{ book.pages }}">
+        <header class="book-heading">
+          <div class="book-heading-text">
+            <a class="book-back" href="{{ '/exam/' | relative_url }}">备考书目</a>
+            <h1>{{ book.title | escape }}</h1>
+            {% if book.subtitle %}<p class="book-subtitle">{{ book.subtitle | escape }}</p>{% endif %}
+          </div>
+          <div class="book-actions">
+            <p class="book-meta">{% if book.author %}{{ book.author | escape }} · {% endif %}{{ book.pages }} 页</p>
+            <a class="book-original" data-original-pdf href="{{ book_pdf }}" target="_blank" rel="noopener">打开原 PDF</a>
+          </div>
+        </header>
+        <div class="book-workspace" data-book-workspace>
+          <details class="reader-toc" data-reader-toc open>
+            <summary>目录</summary>
+            <nav class="reader-toc-content" aria-label="{{ book.title | escape }}章节目录">
+              {% include exam-toc.html entries=book.toc base=page.url reader=true %}
+            </nav>
+          </details>
+          <section class="book-pdf-panel" aria-label="PDF 正文">
+            <iframe
+              class="book-pdf"
+              data-pdf-frame
+              data-pdf-src="{{ book_pdf }}"
+              title="{{ book.title | escape }} — 原生 PDF 阅读器"
+              hidden
+            ></iframe>
+            <noscript>
+              <iframe class="book-pdf" src="{{ book_pdf }}#page=1&amp;view=FitH&amp;navpanes=0" title="{{ book.title | escape }} — 原生 PDF 阅读器"></iframe>
+            </noscript>
+          </section>
+        </div>
+        <p class="book-help">若浏览器无法显示正文，可<a data-original-pdf href="{{ book_pdf }}" target="_blank" rel="noopener">在新标签页打开原 PDF</a>。</p>
+        <p class="exam-sr-only" data-reader-status role="status" aria-live="polite"></p>
+      </article>
+    </main>
+    <script src="{{ '/assets/js/exam-reader.js' | relative_url }}" defer></script>
+  </body>
+</html>
